@@ -1,4 +1,5 @@
-import LoVe.Lectures.LoVe09_OperationalSemantics_Demo
+-- import LoVe.Lectures.LoVe09_OperationalSemantics_Demo
+import Mathlib
 set_option autoImplicit false
 namespace LoVe
 
@@ -42,7 +43,7 @@ inductive Stmt : Type
 
 infixr:90 "; " => Stmt.seq
 
-/- ### 1.1. 
+/- ### 1.1.
 
 Complete the following big-step semantics, based on the informal
 specification of GCL above. -/
@@ -61,7 +62,7 @@ inductive BigStep : (Stmt × State) → State → Prop
 
 infixl:110 " ⟹ " => BigStep
 
-/- ### 1.2. 
+/- ### 1.2.
 
 Prove the following inversion rules, as we did in the lecture for the
 WHILE language. -/
@@ -92,7 +93,7 @@ theorem BigStep_loop {S s u} :
 
 end GCL
 
-/- ### 1.3. 
+/- ### 1.3.
 
 Complete the translation below of a deterministic program to a GCL
 program, by filling in the `sorry` placeholders below. -/
@@ -109,7 +110,7 @@ def gcl_of : Stmt → GCL.Stmt
   | Stmt.whileDo B S =>
     sorry
 
-/- ### 1.4. 
+/- ### 1.4.
 
 In the definition of `gcl_of` above, `skip` is translated to
 `assert (fun _ ↦ True)`. Looking at the big-step semantics of both constructs,
@@ -149,7 +150,7 @@ theorem BigStepEquiv.trans {S₁ S₂ S₃} (h₁₂ : S₁ ~ S₂) (h₂₃ : S
   show (S₁, s) ⟹ t ↔ (S₃, s) ⟹ t from
     Iff.trans (h₁₂ s t) (h₂₃ s t)
 
-/- ### 2.1. 
+/- ### 2.1.
 
 Prove the following program equivalences. -/
 
@@ -169,7 +170,7 @@ theorem BigStepEquiv.if_seq_while_skip {B S} :
   Stmt.ifThenElse B (S; Stmt.whileDo B S) Stmt.skip ~ Stmt.whileDo B S :=
   sorry
 
-/- ### 2.2 (**optional**). 
+/- ### 2.2 (**optional**).
 
 Program equivalence can be used to replace subprograms
 by other subprograms with the same semantics. Prove the following so-called
@@ -254,7 +255,7 @@ Note: the `∶` symbol is not a colon! It is typed using `\:`. -/
 
 scoped infix:50 " ∶ " => HasType
 
-/- ### 3.1. 
+/- ### 3.1.
 
 Consider the following expression in our language (we use an informal
 syntax for readability, writing function application in the traditional manner
@@ -272,7 +273,7 @@ Here are some useful ASCII symbols: `–`, `⊢`. -/
 Write your response for part 1 here.
 -/
 
-/- ### 3.2. 
+/- ### 3.2.
 
 Now complete the following Lean statement of this typing derivation by
 filling in the appropriate type for the expression below and proving that it has
@@ -331,7 +332,7 @@ even try to prove some of these other properties if you're so inclined!)
 
 We now prove the type safety of our `FnExp` language.
 
-### 3.3. 
+### 3.3.
 
 Prove that preservation holds for the `FnExp` language.
 
@@ -348,7 +349,7 @@ expressions that are maximally reduced; they are the "final answers" we obtain
 from our computations. (In Lean, for instance, `4`, `[]`, and `(λ x => x)` are
 all values.) This definition enables us to state our progress theorem.
 
-### 3.4. 
+### 3.4.
 
 Prove that progress holds for the `FnExp` language. -/
 
@@ -360,7 +361,7 @@ theorem progress {e : FnExp} {τ : FnType} :
   e ∶ τ → Value e ∨ ∃ e', e ⇒ e' :=
   sorry
 
-/- ### 3.5. 
+/- ### 3.5.
 
 Consider the alternative operational semantics `BadStep` below. Which
 coherence property fails to hold if we use `BadStep` instead of `Step`? State

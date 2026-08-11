@@ -192,11 +192,11 @@ theorem sillyLoop_from_1_BigStep :
   by
     rw [sillyLoop]
     apply BigStep.while_true
-    { simp }
+    { simp [State.update] }
     { apply BigStep.seq
       { apply BigStep.skip }
       { apply BigStep.assign } }
-    { simp
+    { simp [State.update]
       apply BigStep.while_false
       simp }
 

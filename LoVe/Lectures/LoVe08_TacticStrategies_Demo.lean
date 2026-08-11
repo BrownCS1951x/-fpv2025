@@ -70,7 +70,7 @@ def normalize : bexpr → Bool
 theorem normalize_correct (b : bexpr) : normalize b = true ↔ interp b :=
 by
   induction b with
-  | atom a => cases' a <;> simp [normalize, interp]
+  | atom a => cases a <;> simp [normalize, interp]
   | and a b iha ihb => simp [normalize, interp, *]
   | or a b iha ihb => simp [normalize, interp, *]
   | not b ih =>
