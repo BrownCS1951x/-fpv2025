@@ -1,6 +1,6 @@
 import LoVe.LoVelib
 import AutograderLib
-import Mathlib
+import Mathlib.Analysis.Real.Cardinality
 
 namespace LoVe
 namespace HW1
